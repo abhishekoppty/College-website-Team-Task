@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAS College - Student Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="dashboard">
+    <header id="mainHeader">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html"><i class="fas fa-university"></i> SAS College</a>
+        </div>
+        <div class="nav-actions">
+          <button class="btn btn-ghost" id="dashLogoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="student-dashboard">
+        <aside class="sd-sidebar" id="sdSidebar">
+          <div class="sd-profile">
+            <div class="sd-avatar-wrapper">
+              <div class="sd-avatar" id="sdAvatar">RS</div>
+              <img
+                class="sd-avatar-img"
+                id="sdAvatarImg"
+                style="display: none"
+                alt="Profile"
+              />
+              <label for="avatarUpload" class="sd-avatar-edit"><i class="fas fa-camera"></i></label>
+              <input type="file" id="avatarUpload" accept="image/*" hidden />
+            </div>
+            <h4 id="sdName">Student Name</h4>
+            <p class="roll-text" id="sdRoll">Roll No</p>
+          </div>
+          <div class="sd-menu">
+            <div class="sd-menu-item active" data-tab="sd-overview">
+              <i class="fas fa-th-large"></i> Overview
+            </div>
+            <div class="sd-menu-item" data-tab="sd-marks">
+              <i class="fas fa-chart-bar"></i> Marks
+            </div>
+            <div class="sd-menu-item" data-tab="sd-attendance">
+              <i class="fas fa-calendar-check"></i> Attendance
+            </div>
+            <div class="sd-menu-item" data-tab="sd-profile">
+              <i class="fas fa-user-circle"></i> Profile
+            </div>
+          </div>
+        </aside>
+        <div class="sd-content">
+          <div id="sd-overview" class="sd-tab active">
+            <h2>Dashboard Overview</h2>
+            <div class="sd-grid" id="sdCards"></div>
+            <div class="chart-box">
+              <h3>
+                <i class="fas fa-chart-line" style="color: var(--accent); margin-right: 8px"></i>Performance Trend
+              </h3>
+              <canvas id="sdPerfChart"></canvas>
+            </div>
+          </div>
+
+          <div id="sd-marks" class="sd-tab">
+            <h2>Detailed Marks</h2>
+            <table class="marks-table">
+              <thead>
+                <tr>
+                  <th>Semester</th>
+                  <th>Marks Obtained</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody id="sdMarksBody"></tbody>
+            </table>
+          </div>
+
+          <div id="sd-attendance" class="sd-tab">
+            <h2>Attendance Analytics</h2>
+            <div style="max-width: 380px; margin: 0 auto">
+              <div class="chart-box"><canvas id="sdAttChart"></canvas></div>
+            </div>
+          </div>
+
+          <div id="sd-profile" class="sd-tab">
+            <h2>My Profile</h2>
+            <div class="chart-box">
+              <div class="profile-grid" id="sdProfileDetails"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="sd-mobile-toggle" id="sdMobileToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </main>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i> <span id="toastMsg"></span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS Admin — Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body data-page="login">
+    <div class="login-container">
+      <div class="login-brand">
+        <div class="login-brand-inner">
+          <div class="login-brand-logo">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h1>SAS Admin Portal</h1>
+          <div class="nit-subtitle">College ERP System</div>
+          <p>
+            Securely manage student records, faculty information, attendance,
+            and more. Access is restricted to authorized personnel only.
+          </p>
+          <div class="login-features">
+            <div class="login-feature">
+              <div class="login-feature-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <span>Secure 256-bit Encryption</span>
+            </div>
+            <div class="login-feature">
+              <div class="login-feature-icon">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <span>Lightning Fast Performance</span>
+            </div>
+            <div class="login-feature">
+              <div class="login-feature-icon">
+                <i class="fas fa-cloud"></i>
+              </div>
+              <span>Cloud Sync Enabled</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="login-form-side">
+        <div class="login-card">
+          <h2>Welcome Back</h2>
+          <p class="login-sub">
+            Enter your credentials to access the dashboard
+          </p>
+          <form id="loginForm">
+            <div class="login-error" id="loginError">
+              Invalid username or password
+            </div>
+            <div class="input-group">
+              <label>Username</label>
+              <div class="input-wrap">
+                <i class="fas fa-user input-icon-left"></i>
+                <input
+                  type="text"
+                  id="username"
+                  placeholder="Enter your username"
+                />
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <div class="input-wrap">
+                <i class="fas fa-lock input-icon-left"></i>
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Enter your password"
+                />
+                <button type="button" class="pwd-toggle">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">
+              <span class="btn-text">Sign In</span>
+              <span class="btn-loader"
+                ><i class="fas fa-circle-notch fa-spin"></i
+              ></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAS College - Student Login</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="login">
+    <header id="mainHeader">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html"><i class="fas fa-university"></i> SAS College</a>
+        </div>
+        <nav id="mainNav">
+          <ul id="navList">
+            <li>
+              <a href="index.html" class="nav-link" data-page="home">Home</a>
+            </li>
+            <li>
+              <a href="about.html" class="nav-link" data-page="about">About</a>
+            </li>
+            <li>
+              <a href="courses.html" class="nav-link" data-page="courses"
+                >Courses</a
+              >
+            </li>
+            <li>
+              <a href="faculty.html" class="nav-link" data-page="faculty"
+                >Faculty</a
+              >
+            </li>
+            <li>
+              <a href="notices.html" class="nav-link" data-page="notices"
+                >Notices</a
+              >
+            </li>
+            <li>
+              <a href="contact.html" class="nav-link" data-page="contact"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="nav-actions" id="publicActions">
+          <a href="login.html" class="btn btn-accent"><i class="fas fa-sign-in-alt"></i> Student Login</a>
+        </div>
+        <div class="nav-actions" id="studentActions" style="display: none">
+          <a href="dashboard.html" class="btn btn-ghost"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+          <button class="btn btn-ghost" id="headerLogoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="login-page">
+        <div class="login-bg-shapes">
+          <div class="login-shape login-shape-1"></div>
+          <div class="login-shape login-shape-2"></div>
+          <div class="login-shape login-shape-3"></div>
+        </div>
+        <div class="login-box animate-fadeInUp">
+          <div class="login-icon"><i class="fas fa-user-graduate"></i></div>
+          <h2>Student Portal</h2>
+          <p class="login-sub">Sign in to access your dashboard</p>
+          <div class="error-text" id="loginError">
+            <i class="fas fa-exclamation-circle"></i> Invalid Roll Number or
+            Password
+          </div>
+          <form id="studentLoginForm">
+            <div class="form-group">
+              <label>Roll Number</label>
+              <input type="text" id="rollNo" placeholder="e.g. AIML001" required>
+            </div>
+            <div class="form-group" style="position: relative">
+              <label>Password</label>
+              <input type="password" id="sPass" placeholder="Enter password" required style="padding-right: 44px">
+              <button type="button" class="s-pwd-toggle" id="sPassToggle">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <button type="submit" class="btn btn-accent btn-full-center btn-glow">
+              <i class="fas fa-arrow-right"></i> Login to Dashboard
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i> <span id="toastMsg"></span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
